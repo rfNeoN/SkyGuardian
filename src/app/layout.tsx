@@ -1,10 +1,13 @@
 import "@styles/global/globals.css";
 import type { ReactNode } from "react";
+import { Providers }  from "@/app/providers";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
    return (
-      <html lang="en">
-         <body>{children}</body>
+      <html lang="en" suppressHydrationWarning>
+         <body>
+            <Providers>{children}</Providers>
+         </body>
       </html>
    );
 }
