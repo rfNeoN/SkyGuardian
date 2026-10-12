@@ -102,16 +102,23 @@
 }
 
 body {
-   margin: 0;
+   margin-inline: auto;
+   max-width: 1440px;
    min-height: 100vh;
    min-height: 100svh;
-   max-width: 1320px;
+
+   display: grid;
+   grid-template-columns: auto;
+   grid-template-rows: 100svh;
+
    font-family:
+      var(--font-saira),
       "Inter",
       system-ui,
       -apple-system,
       "Segoe UI",
       sans-serif;
+
    font-size: 16px;
    line-height: 1.6;
    color: var(--sg-text);
