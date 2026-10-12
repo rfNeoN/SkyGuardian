@@ -1,5 +1,9 @@
-import ThemeSwitch from "@/components/ui/ThemeSwitch";
+import Hero from "@/components/layout/Hero";
 
 export default function HomePage() {
-   return <main>hello<ThemeSwitch /></main>;
+   return (
+      <>
+         <Hero />
+      </>
+   );
 }
