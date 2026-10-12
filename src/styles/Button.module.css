@@ -1,0 +1,20 @@
+.button {
+   min-width: 2rem;
+   min-height: 2rem;
+
+   display: flex;
+   align-items: center;
+   justify-content: center;  
+
+   border: 1px solid ;
+   border-color: var(--sg-border);
+   border-radius: 5px;
+   background-color: var(--sg-surface);
+
+   transition: background-color 150ms;
+}
+
+.button:hover {
+   cursor: pointer;
+   background-color: var(--sg-surface-hover);
+}
