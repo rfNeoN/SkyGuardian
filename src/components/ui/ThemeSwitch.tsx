@@ -1,10 +1,18 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, CSSProperties } from "react";
 import { useTheme } from "next-themes";
+import { Moon, Sun, SunMoon } from "lucide-react";
+import Button from "@components/ui/Button";
 
 const emptySubscribe = () => () => {};
 
 export default function ThemeSwitch() {
+   const themeButtonStyle: CSSProperties = {
+      position: "absolute",
+      left: "2rem",
+      top: "2rem",
+   };
+
    // if theme provider did not renderd yet it shows a placeholder preventing layout shift
    const isHydrated = useSyncExternalStore(
       emptySubscribe,
@@ -14,13 +22,26 @@ export default function ThemeSwitch() {
 
    const { setTheme, resolvedTheme } = useTheme();
 
-   if (!isHydrated) return <button>loading</button>;
+   if (!isHydrated)
+      return (
+         <Button style={themeButtonStyle}>
+            <SunMoon />
+         </Button>
+      );
 
    if (resolvedTheme === "dark") {
-      return <button onClick={() => setTheme("light")}>light</button>;
+      return (
+         <Button style={themeButtonStyle} onClick={() => setTheme("light")}>
+            <Sun />
+         </Button>
+      );
    }
 
    if (resolvedTheme === "light") {
-      return <button onClick={() => setTheme("dark")}>dark</button>;
+      return (
+         <Button style={themeButtonStyle} onClick={() => setTheme("dark")}>
+            <Moon />
+         </Button>
+      );
    }
 }
