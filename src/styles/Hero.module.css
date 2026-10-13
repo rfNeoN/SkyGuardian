@@ -1,4 +1,5 @@
 .hero_wrapper {
+   isolation: isolate;
    width: 100%;
    height: 100%;
 
@@ -6,11 +7,7 @@
    place-items: center;
 
    background-image:
-      linear-gradient(
-         to top,
-         var(--sg-bg) -50%,
-         transparent
-      ),
+      linear-gradient(to top, var(--sg-bg) -50%, transparent),
       url(/hero-background.webp);
    background-repeat: no-repeat;
    background-size: cover;
@@ -18,6 +15,7 @@
 }
 
 .hero_content {
+   text-align: center;
 }
 
 .hero_title {
@@ -30,8 +28,37 @@
    @media (width <= 768px) {
       font-size: 2rem;
    }
+}
 
-   @media (width <= 576px) {
-      text-align: center;
+.hero_subtitle {
+   padding-inline: 1rem;
+}
+
+.scroll_indicator {
+   position: absolute;
+   bottom: 2rem;
+   left: 50%;
+   transform: translateX(-50%);
+
+   animation: scroll_indicator_animation 1s infinite;
+}
+
+.scroll_indicator::before {
+   content: "Scroll Down";
+   position: absolute;
+   top: -1.5rem;
+   left: 50%;
+   transform: translateX(-50%);
+
+   text-wrap: nowrap;
+}
+
+@keyframes scroll_indicator_animation {
+   0% {
+      bottom: 2rem;
+   }50% {
+      bottom: 2.25rem
+   }100% {
+      bottom: 2rem;
    }
 }
