@@ -2,6 +2,7 @@
 
 import styles from "@styles/Hero.module.css";
 import ThemeSwitch from "@components/ui/ThemeSwitch";
+import { ArrowBigDownDash } from "lucide-react";
 
 export default function Hero() {
    return (
@@ -10,8 +11,11 @@ export default function Hero() {
          <div className={styles.hero_content}>
             <h1 className={styles.hero_title}>Sky Guardian</h1>
             <p className={styles.hero_subtitle}>
-               Track most recent earth natural event
+               Real-time monitoring of Earth&apos;s natural events
             </p>
+         </div>
+         <div className={styles.scroll_indicator}>
+            <ArrowBigDownDash size={20}/>
          </div>
       </section>
    );
