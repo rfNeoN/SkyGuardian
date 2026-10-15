@@ -22,26 +22,27 @@ export default function ThemeSwitch() {
 
    const { setTheme, resolvedTheme } = useTheme();
 
-   if (!isHydrated)
-      return (
-         <Button style={themeButtonStyle}>
-            <SunMoon />
-         </Button>
-      );
+   if (!isHydrated) return <Button style={themeButtonStyle} icon={SunMoon} />;
 
    if (resolvedTheme === "dark") {
       return (
-         <Button style={themeButtonStyle} onClick={() => setTheme("light")}>
-            <Sun />
-         </Button>
+         <Button
+            style={themeButtonStyle}
+            icon={Sun}
+            square={true}
+            onClick={() => setTheme("light")}
+         />
       );
    }
 
    if (resolvedTheme === "light") {
       return (
-         <Button style={themeButtonStyle} onClick={() => setTheme("dark")}>
-            <Moon />
-         </Button>
+         <Button
+            style={themeButtonStyle}
+            icon={Moon}
+            square={true}
+            onClick={() => setTheme("dark")}
+         />
       );
    }
 }
