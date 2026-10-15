@@ -6,7 +6,7 @@
 
    border: 1px solid ;
    border-color: var(--sg-border);
-   border-radius: 5px;
+   border-radius:var(--sg-radius-sm);
    background-color: var(--sg-surface);
 
    transition: background-color 150ms;
