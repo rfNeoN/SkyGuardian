@@ -1,0 +1,53 @@
+.dot_container {
+   display: flex;
+   align-items: center;
+   gap: 0.5rem;
+}
+
+.dot {
+   isolation: isolate;
+   position: relative;
+   display: block;
+
+   width: 0.75rem;
+   aspect-ratio: 1 / 1;
+
+   margin: 0.25rem;
+   border-radius: 50%;
+}
+
+.green {
+   background-color: var(--sg-event-open);
+}
+
+.green::before {
+   content: "";
+   position: absolute;
+   left: 50%;
+   top: 50%;
+   transform: translate(-50%, -50%);
+   display: block;
+
+   aspect-ratio: 1 / 1;
+
+   border-radius: 50%;
+   background-color: inherit;
+   z-index: -1;
+
+   transition: 150ms;
+   animation: dot_splash 2s infinite;
+}
+
+@keyframes dot_splash {
+   0% {
+      width: 0.75rem;
+   }
+   100% {
+      width: 1.5rem;
+      background-color: transparent;
+   }
+}
+
+.red {
+   background-color: var(--sg-event-close);
+}
