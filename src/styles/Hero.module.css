@@ -7,7 +7,6 @@
 
    display: grid;
    place-items: center;
-
    background-image:
       linear-gradient(to top, var(--sg-bg) -50%, transparent),
       url(/hero-background.webp);
@@ -25,7 +24,7 @@
    font-weight: 500;
    font-size: 3rem;
 
-   margin: 0;
+   margin: 0.5rem;
 
    @media (width <= 768px) {
       font-size: 2rem;
