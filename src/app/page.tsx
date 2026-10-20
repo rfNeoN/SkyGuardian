@@ -1,11 +1,22 @@
 import Hero from "@/components/layout/Hero";
 import EventsList from "@/components/layout/EventList/EventsList";
+import CategoryFilter from "@/components/layout/CategoryFilter";
+import { NuqsAdapter } from "nuqs/adapters/next";
 
-export default function HomePage() {
+type PageProps = {
+  searchParams: Promise<{ category?: string }>;
+};
+
+export default async function HomePage({ searchParams }: PageProps) {
+   const { category } = await searchParams;
+
    return (
       <>
          <Hero />
-         <EventsList/>
+         <NuqsAdapter>
+            <CategoryFilter />
+         </NuqsAdapter>
+         <EventsList category={category}/>
       </>
    );
 }
