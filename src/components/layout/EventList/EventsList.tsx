@@ -23,6 +23,12 @@ export default async function EventsList({ category }: Props) {
 
   const data: EonetResponse = await res.json();
 
+  if (data.events?.length === 0) {
+    return(
+      <p>No event has been recorded on this category</p>
+    )
+  }
+
   return (
     <div className={styles.grid}>
       {data.events.map((event) => (
