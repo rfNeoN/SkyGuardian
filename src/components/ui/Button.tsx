@@ -1,13 +1,16 @@
 import styles from "@styles/Button.module.css";
-import { ReactNode, ComponentProps } from "react";
-import { LucideIcon } from "lucide-react";
+import type { ReactNode, ComponentProps } from "react";
+import type { LucideIcon } from "lucide-react";
+
+type ShapeProps =
+   | { square?: boolean; round?: never }
+   | { round?: boolean; square?: never };
 
 type ButtonProps = ComponentProps<"button"> & {
    children?: ReactNode;
-   square?: boolean;
    icon?: LucideIcon;
    iconSize?: number | "sm" | "md" | "lg";
-};
+} & ShapeProps;
 
 const ICON_SIZES = {
    sm: 20,
@@ -18,14 +21,16 @@ const ICON_SIZES = {
 export default function Button({
    children,
    square,
+   round,
    icon: Icon,
    iconSize = "md",
    ...props
 }: ButtonProps) {
    const size = typeof iconSize === "number" ? iconSize : ICON_SIZES[iconSize];
+
    return (
       <button
-         className={`${styles.button} ${square ? styles.square : ""}`}
+         className={`${styles.button} ${square ? styles.square : ""} ${round ? styles.round : ""}`}
          {...props}>
          {Icon && <Icon size={size} />}
          {children}

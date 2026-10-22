@@ -4,6 +4,8 @@
    justify-content: center;  
    flex-shrink: 0;
 
+   gap: 0.5rem;
+   padding: 0.25rem 0.5rem;
    border: 1px solid ;
    border-color: var(--sg-border);
    border-radius:var(--sg-radius-sm);
@@ -15,6 +17,10 @@
 .square {
   min-width: 2rem;
   aspect-ratio: 1 / 1;
+}
+
+.round {
+   border-radius: 100vw;
 }
 
 .button:hover {
