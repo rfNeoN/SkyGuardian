@@ -1,0 +1,32 @@
+.corner {
+  fill: var(--sg-bg, #151513);
+  color: var(--sg-text, #fff);
+}
+
+.corner:hover .octoArm {
+  animation: octocatWave 560ms ease-in-out;
+}
+
+@keyframes octocatWave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-25deg);
+  }
+  40%,
+  80% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (max-width: 500px) {
+  .corner:hover .octoArm {
+    animation: none;
+  }
+  .corner .octoArm {
+    animation: octocatWave 560ms ease-in-out;
+  }
+}
