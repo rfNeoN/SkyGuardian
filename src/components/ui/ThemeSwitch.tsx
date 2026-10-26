@@ -9,8 +9,8 @@ const emptySubscribe = () => () => {};
 export default function ThemeSwitch() {
    const themeButtonStyle: CSSProperties = {
       position: "absolute",
-      left: "2rem",
-      top: "2rem",
+      left: "1rem",
+      top: "1rem",
    };
 
    // if theme provider did not renderd yet it shows a placeholder preventing layout shift
@@ -22,13 +22,15 @@ export default function ThemeSwitch() {
 
    const { setTheme, resolvedTheme } = useTheme();
 
-   if (!isHydrated) return <Button style={themeButtonStyle} icon={SunMoon} />;
+   if (!isHydrated)
+      return <Button style={themeButtonStyle} icon={SunMoon} iconSize={"sm"} />;
 
    if (resolvedTheme === "dark") {
       return (
          <Button
             style={themeButtonStyle}
             icon={Sun}
+            iconSize={"sm"}
             square={true}
             onClick={() => setTheme("light")}
          />
@@ -40,6 +42,7 @@ export default function ThemeSwitch() {
          <Button
             style={themeButtonStyle}
             icon={Moon}
+            iconSize={"sm"}
             square={true}
             onClick={() => setTheme("dark")}
          />
