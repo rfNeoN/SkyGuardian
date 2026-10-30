@@ -2,7 +2,7 @@ import "@styles/global/globals.css";
 import type { ReactNode } from "react";
 import { Providers } from "@/app/providers";
 import { Orbitron, Saira } from "next/font/google";
-
+import { Toaster } from "@/components/ui/Toaster";
 const orbitron = Orbitron({
    subsets: ["latin"],
    display: "swap",
@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
          suppressHydrationWarning>
          <body>
             <Providers>{children}</Providers>
+            <Toaster />
          </body>
       </html>
    );
