@@ -1,5 +1,5 @@
 import Hero from "@/components/layout/Hero";
-import EventsList from "@/components/layout/EventList/EventsList";
+import EventList from "@/components/layout/EventList/FetchEvent";
 import CategoryFilter from "@/components/layout/CategoryFilter";
 import { NuqsAdapter } from "nuqs/adapters/next";
 import Footer from "@/components/layout/Footer";
@@ -17,7 +17,7 @@ export default async function HomePage({ searchParams }: PageProps) {
          <NuqsAdapter>
             <CategoryFilter />
          </NuqsAdapter>
-         <EventsList category={category}/>
+         <EventList category={category}/>
          <Footer />
       </>
    );
