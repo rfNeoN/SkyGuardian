@@ -23,7 +23,7 @@
          "@/*": ["./src/*"],
          "@styles/*": ["./src/styles/*"],
          "@components/*": ["./src/components/*"],
-         "@lib/*":["./src/lib"]
+         "@lib/*":["./src/lib/*"]
       },
 
       "noUnusedLocals": true,
