@@ -1,6 +1,6 @@
 "use client";
 
-import type { EonetEvent } from "../../../lib/eonet.types";
+import type { EonetEvent } from "@lib/eonet.types";
 import EventCard from "@/components/layout/EventList/EventCard";
 import styles from "@styles/EventList.module.css";
 
