@@ -8,6 +8,7 @@ type Props = {
 export default async function FetchEvent({ category }: Props) {
    const url = new URL("https://eonet.gsfc.nasa.gov/api/v3/events");
    url.searchParams.set("limit", "10");
+   url.searchParams.set("days", "30");
 
    if (category) {
       url.searchParams.set("category", category);
@@ -21,5 +22,5 @@ export default async function FetchEvent({ category }: Props) {
 
    const data: EonetResponse = await res.json();
 
-   return <EventList events={data.events ?? []} />;
+   return <EventList events={data.events ?? []}/>;
 }
