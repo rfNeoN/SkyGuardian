@@ -22,5 +22,5 @@ export default async function FetchEvent({ category }: Props) {
 
    const data: EonetResponse = await res.json();
 
-   return <EventList events={data.events ?? []}/>;
+   return <EventList events={data.events ?? []} category={category} />;
 }

@@ -12,3 +12,11 @@
       padding-inline: 1rem;
    }
 }
+
+.no_data_wrapper {
+   width: 100%;
+   height: 10rem;
+
+   display: grid;
+   place-items: center;
+}
