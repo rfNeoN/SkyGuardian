@@ -1,6 +1,6 @@
 "use client";
 
-import { dismissToast, useToastStore } from "@/lib/toast";
+import { dismissToast, useToastStore } from "@lib/toast";
 import styles from "@styles/Toaster.module.css";
 
 const TOAST_ICONS: Record<string, string> = {

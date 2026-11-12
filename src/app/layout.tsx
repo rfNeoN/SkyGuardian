@@ -1,8 +1,8 @@
 import "@styles/global/globals.css";
 import type { ReactNode } from "react";
-import { Providers } from "@/app/providers";
+import { Providers } from "./providers";
 import { Orbitron, Saira } from "next/font/google";
-import { Toaster } from "@/components/ui/Toaster";
+import { Toaster } from "@components/ui/Toaster";
 const orbitron = Orbitron({
    subsets: ["latin"],
    display: "swap",

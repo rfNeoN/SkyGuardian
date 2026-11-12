@@ -1,6 +1,6 @@
 import styles from "@styles/EventCard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
-import StatusDot from "@/components/ui/StatusDot";
+import StatusDot from "@components/ui/StatusDot";
 import { ExternalLink, Minus } from "lucide-react";
 import Link from "next/link";
 

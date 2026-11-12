@@ -1,5 +1,5 @@
 import type { EonetResponse } from "@lib/eonet.types";
-import EventList from "@/components/layout/EventList/EventList";
+import EventList from "@components/layout/EventList/EventList";
 
 type Props = {
    category?: string;

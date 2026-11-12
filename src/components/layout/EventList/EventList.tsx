@@ -2,10 +2,10 @@
 
 import { useRef, useEffect } from "react";
 import type { EonetEvent } from "@lib/eonet.types";
-import EventCard from "@/components/layout/EventList/EventCard";
+import EventCard from "@components/layout/EventList/EventCard";
 import styles from "@styles/EventList.module.css";
-import { toast } from "@/lib/toast";
-import { EONET_CATEGORIES } from "@/lib/eonet.categories";
+import { toast } from "@lib/toast";
+import { EONET_CATEGORIES } from "@lib/eonet.categories";
 
 type Props = {
    events: EonetEvent[];
