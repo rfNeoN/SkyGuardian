@@ -1,9 +1,25 @@
-.category_container {
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   flex-wrap: wrap;
-   gap: 0.25rem;
+.categories_container {
+   display: grid;
 
+   gap: 0.75rem;
    margin: 1rem;
+   overflow: hidden;
+}
+
+.categories_container h2 {
+   place-self: center;
+}
+
+.categories_wrapper {
+   display: flex;
+
+   overflow: scroll;
+   gap: 0.25rem;
+   scroll-snap-type: inline mandatory;
+
+   @media (width <= 768) {
+      & > * {
+         scroll-snap-align: center;
+      }
+   }
 }
