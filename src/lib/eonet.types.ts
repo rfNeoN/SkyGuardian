@@ -9,6 +9,8 @@ export interface Source {
 }
 
 export interface Geometry {
+   magnitudeValue?: number;
+   magnitudeUnit?: string;
    date: string;
    type: string;
    coordinates: number[] | number[][] | number[][][];
@@ -17,6 +19,7 @@ export interface Geometry {
 export interface EonetEvent {
    id: string;
    title: string;
+   link: string;
    description: string | null;
    closed: string | null;
    categories: Category[];

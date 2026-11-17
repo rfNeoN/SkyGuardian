@@ -1,12 +1,24 @@
+"use client";
+
 import styles from "@styles/EventCard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
 import StatusDot from "@components/ui/StatusDot";
-import { ExternalLink, Minus } from "lucide-react";
+import { ArrowRight, ExternalLink, Minus } from "lucide-react";
 import Link from "next/link";
+import Button from "@components/ui/Button";
+import { useRouter } from "next/navigation";
 
 export default function EventCard({ event }: { event: EonetEvent }) {
+   const router = useRouter();
    const eventState = event.closed === null ? true : false;
-   
+
+   const handleMore = () => {
+      console.log(event.link);
+      const eventLink =
+         event.link ?? `https://eonet.gsfc.nasa.gov/api/v3/events/${event.id}`;
+      router.push(`/event?event=${encodeURIComponent(eventLink)}`);
+   };
+
    return (
       <article className={styles.event_card}>
          <header className={styles.event_header}>
@@ -32,10 +44,15 @@ export default function EventCard({ event }: { event: EonetEvent }) {
          </header>
          <div className={styles.event_title_wrapper}>
             <h2 className={styles.event_title}>{event.title}</h2>
+         </div>
+         <footer className={styles.event_footer}>
             <p className={styles.event_description}>
                {event.description ?? "No description"}
             </p>
-         </div>
+            <Button onClick={handleMore}>
+               {"More "} <ArrowRight size={14} />
+            </Button>
+         </footer>
       </article>
    );
 }
