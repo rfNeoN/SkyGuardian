@@ -13,7 +13,7 @@
 .categories_wrapper {
    display: flex;
 
-   overflow: scroll;
+   overflow-x: scroll;
    gap: 0.25rem;
    scroll-snap-type: inline mandatory;
 
