@@ -1,11 +1,11 @@
 .grid {
    display: grid;
-   grid-template-columns: repeat(1, minmax(280px, 1fr));
-   gap: 1rem;
-   padding-inline: 3rem;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 0.5rem;
+   padding-inline: 2rem;
 
    @media (width <= 992px) {
-      padding-inline: 2rem;
+      grid-template-columns: auto;
    }
 
    @media (width <= 768px) {
