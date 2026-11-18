@@ -1,8 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { isValidInternalPath } from "@lib/navigation";
 
 export default function EventError() {
+   const [backHref, setBackHref] = useState("/");
+   useEffect(() => {
+      const stored = sessionStorage.getItem("event:from");
+      if (isValidInternalPath(stored)) setBackHref(stored);
+   }, []);
+
    return (
       <main>
          <div>
@@ -12,7 +20,7 @@ export default function EventError() {
                again in a moment.
             </p>
             <div>
-               <Link href="/">Back to events</Link>
+               <Link href={backHref}>Back to events</Link>
             </div>
          </div>
       </main>

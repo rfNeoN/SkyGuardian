@@ -13,9 +13,12 @@ export default function EventCard({ event }: { event: EonetEvent }) {
    const eventState = event.closed === null ? true : false;
 
    const handleMore = () => {
-      console.log(event.link);
       const eventLink =
          event.link ?? `https://eonet.gsfc.nasa.gov/api/v3/events/${event.id}`;
+
+      const from = `${window.location.pathname}${window.location.search}`;
+      sessionStorage.setItem("event:from", from);
+
       router.push(`/event?event=${encodeURIComponent(eventLink)}`);
    };
 

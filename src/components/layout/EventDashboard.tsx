@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { isValidInternalPath } from "@lib/navigation";
 import styles from "@styles/EventDashboard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
 
@@ -13,9 +15,17 @@ export default function EventDetails({ event }: Props) {
    const firstDate = event.geometry[0]?.date;
    const lastDate = event.geometry.at(-1)?.date;
 
+   const [backHref, setBackHref] = useState("/");
+   useEffect(() => {
+      const stored = sessionStorage.getItem("event:from");
+      if (isValidInternalPath(stored)) {
+         setBackHref(stored);
+      }
+   }, []);
+
    return (
       <main className={styles.page}>
-         <Link href="/">← Back to events</Link>
+         <Link href={backHref}>← Back to events</Link>
 
          <h1 className={styles.title}>{event.title}</h1>
 
