@@ -25,7 +25,16 @@ export default function EventDetails({ event }: Props) {
 
    return (
       <main className={styles.page}>
-         <Link href={backHref}>← Back to events</Link>
+         <Link
+            href={backHref}
+            onClick={() => {
+               if (sessionStorage.getItem("event:from")) {
+                  sessionStorage.setItem("event:scrollToEvents", "1");
+               }
+            }}
+         >
+            ← Back to events
+         </Link>
 
          <h1 className={styles.title}>{event.title}</h1>
 

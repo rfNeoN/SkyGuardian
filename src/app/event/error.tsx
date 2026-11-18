@@ -20,7 +20,16 @@ export default function EventError() {
                again in a moment.
             </p>
             <div>
-               <Link href={backHref}>Back to events</Link>
+               <Link
+                  href={backHref}
+                  onClick={() => {
+                     if (sessionStorage.getItem("event:from")) {
+                        sessionStorage.setItem("event:scrollToEvents", "1");
+                     }
+                  }}
+               >
+                  Back to events
+               </Link>
             </div>
          </div>
       </main>
