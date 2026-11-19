@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { isValidInternalPath } from "@lib/navigation";
 import styles from "@styles/EventDashboard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import StatusDot from "@components/ui/StatusDot";
 
 type Props = {
    event: EonetEvent;
 };
 
 export default function EventDetails({ event }: Props) {
-   const isOpen = event.closed === null;
+   const isOpen = event.closed === null ? true : false;
    const firstDate = event.geometry[0]?.date;
    const lastDate = event.geometry.at(-1)?.date;
 
@@ -24,7 +26,7 @@ export default function EventDetails({ event }: Props) {
    }, []);
 
    return (
-      <main className={styles.page}>
+      <main className={styles.dashboard}>
          <Link
             href={backHref}
             onClick={() => {
@@ -32,64 +34,74 @@ export default function EventDetails({ event }: Props) {
                   sessionStorage.setItem("event:scrollToEvents", "1");
                }
             }}
+            className="link"
          >
-            ← Back to events
+            
+            <ArrowLeft size={16} />
+            {"Back to events"}
+
          </Link>
 
-         <h1 className={styles.title}>{event.title}</h1>
+         <div className={styles.container}>
+            <header>
+               <div className={styles.event_status}>
+                  <StatusDot isActive={isOpen} />
+                  {"-"}
+                  <p>{event.categories[0]?.title ?? "Uncategorized"}</p>
+               </div>
+               <div className={styles.event_title}>
+                  <h1>{event.title}</h1>
+                  <p>{event.description ?? "No description provided."}</p>
+               </div>
+            </header>
 
-         <p>
-            {event.categories[0]?.title ?? "Uncategorized"} —{" "}
-            {isOpen ? "Open" : "Closed"}
-         </p>
-
-         <p>{event.description ?? "No description provided."}</p>
-
-         <h2>Details</h2>
-         <ul className={styles.list}>
-            <li>First observed: {formatDate(firstDate)}</li>
-            <li>Last observed: {formatDate(lastDate)}</li>
-            <li>Track points: {event.geometry.length}</li>
-         </ul>
-
-         <h2>Sources</h2>
-         {event.sources.length === 0 ? (
-            <p>No sources linked.</p>
-         ) : (
-            <ul className={styles.list}>
-               {event.sources.map((src) => (
-                  <li key={src.id} className={styles.item}>
+            <div className={styles.card_list}>
+               <StatCard label="FIRST OBSERVED" value={formatDate(firstDate)} />
+               <StatCard label="LAST OBSERVED" value={formatDate(lastDate)} />
+               <StatCard
+                  label="SOURCE"
+                  value={event.sources.map((src) => (
                      <a
+                        key={src.url}
                         href={src.url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="link"
                      >
-                        {src.url}
+                        {src.id} <ExternalLink size={16} />
                      </a>
-                  </li>
-               ))}
-            </ul>
-         )}
+                  ))}
+               />
+            </div>
 
-         <h2>Track history</h2>
-         {event.geometry.length === 0 ? (
-            <p>No geometry recorded.</p>
-         ) : (
-            <ul className={styles.list}>
-               {event.geometry.map((geo, i) => (
-                  <li key={i} className={styles.item}>
-                     {formatDate(geo.date)}
-                     {geo.magnitudeValue !== undefined && (
-                        <>
-                           {" "}
-                           — {geo.magnitudeValue}
-                           {geo.magnitudeUnit ? ` ${geo.magnitudeUnit}` : ""}
-                        </>
-                     )}
-                  </li>
-               ))}
-            </ul>
-         )}
+            <div className={styles.history_wrapper}>
+               <>TRACK HISTORY</>
+               {event.geometry.length === 0 ? (
+                  <p>No geometry recorded.</p>
+               ) : (
+                  <ul className={styles.list}>
+                     {event.geometry.map((geo, i) => (
+                        <li key={i} className={styles.item}>
+                           <span>{String(i + 1).padStart(2, "0")} </span>
+                           <p>{formatDate(geo.date)}</p>
+                           <p>
+                              {geo.magnitudeValue !== undefined && (
+                                 <>
+                                    {geo.magnitudeValue === null
+                                       ? "Null"
+                                       : geo.magnitudeValue}
+                                    {geo.magnitudeUnit
+                                       ? ` ${geo.magnitudeUnit}`
+                                       : ""}
+                                 </>
+                              )}
+                           </p>
+                        </li>
+                     ))}
+                  </ul>
+               )}
+            </div>
+         </div>
       </main>
    );
 }
@@ -100,4 +112,19 @@ function formatDate(date?: string) {
       dateStyle: "medium",
       timeStyle: "short",
    });
+}
+
+function StatCard({
+   label,
+   value,
+}: {
+   label: string;
+   value: string | number | ReactNode;
+}) {
+   return (
+      <div className={styles.stat_card}>
+         <span className={styles.stat_label}>{label}</span>
+         <span className={styles.stat_value}>{value}</span>
+      </div>
+   );
 }
