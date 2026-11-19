@@ -121,3 +121,21 @@
    font-family: var(--font-orbitron);
    color: var(--sg-text-muted);
 }
+
+.error_container {
+   display: grid;
+   place-items: center;
+}
+
+.error_message {
+   display: grid;
+   justify-items: center;
+}
+
+.error_message h2 {
+   font-family: var(--font-orbitron);
+}
+
+.error_message p {
+   color: var(--sg-text-muted);
+}
