@@ -7,6 +7,12 @@ import styles from "@styles/EventDashboard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import StatusDot from "@components/ui/StatusDot";
+import dynamic from "next/dynamic";
+
+const EventMap = dynamic(() => import("@components/layout/EventMap"), {
+   ssr: false,
+   loading: () => <div className={styles.map_loading}>Loading map...</div>,
+});
 
 type Props = {
    event: EonetEvent;
@@ -36,10 +42,8 @@ export default function EventDetails({ event }: Props) {
             }}
             className="link"
          >
-            
             <ArrowLeft size={16} />
             {"Back to events"}
-
          </Link>
 
          <div className={styles.container}>
@@ -73,6 +77,12 @@ export default function EventDetails({ event }: Props) {
                   ))}
                />
             </div>
+
+            {event.geometry.length > 0 && (
+               <div className={styles.map_wrapper}>
+                  <EventMap event={event} />
+               </div>
+            )}
 
             <div className={styles.history_wrapper}>
                <>TRACK HISTORY</>

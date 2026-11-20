@@ -1,0 +1,17 @@
+.map {
+   width: 100%;
+   height: 100%;
+   isolation: isolate;
+   background-color: var(--sg-surface);
+   font-family: inherit;
+}
+
+.map :global(.leaflet-control-attribution) {
+   background-color: var(--sg-bg-elevated);
+   color: var(--sg-text-muted);
+   font-size: 10px;
+}
+
+.map :global(.leaflet-control-attribution a) {
+   color: var(--sg-accent);
+}

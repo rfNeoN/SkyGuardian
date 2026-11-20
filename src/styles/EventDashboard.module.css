@@ -79,6 +79,31 @@
    gap: 1rem;
 }
 
+.map_wrapper {
+   position: relative;
+   width: 100%;
+   height: 420px;
+   border: 1px solid var(--sg-border);
+   border-radius: var(--sg-radius-sm);
+   overflow: hidden;
+   background-color: var(--sg-surface);
+}
+
+.map_loading {
+   display: grid;
+   place-items: center;
+   width: 100%;
+   height: 100%;
+   color: var(--sg-text-muted);
+   font-size: 14px;
+}
+
+@media (width <= 768px) {
+   .map_wrapper {
+      height: 300px;
+   }
+}
+
 .history_wrapper {
    display: flex;
    flex-direction: column;
