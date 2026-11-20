@@ -1,15 +1,21 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
 
+import { useTheme } from "next-themes";
 import {
    CircleMarker,
    MapContainer,
    Polyline,
    Popup,
-   TileLayer,
+   useMap,
    type MapContainerProps,
 } from "react-leaflet";
+import { useEffect } from "react";
+import L from "leaflet";
 import type { EonetEvent, Geometry } from "@lib/eonet.types";
 import styles from "@styles/EventMap.module.css";
 
@@ -17,6 +23,11 @@ type LatLngTuple = [number, number];
 
 const TRACK_COLOR = "#38bdf8";
 const LATEST_COLOR = "#f59e0b";
+
+const STYLE_LIGHT = "https://tiles.waymorphic.com/styles/positron";
+const STYLE_DARK = "https://tiles.waymorphic.com/styles/dark";
+
+setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 function extractTrack(geometries: Geometry[]): LatLngTuple[] {
    const points: LatLngTuple[] = [];
@@ -42,7 +53,23 @@ function extractTrack(geometries: Geometry[]): LatLngTuple[] {
    return points;
 }
 
+function MapLibreLayer({ styleUrl }: { styleUrl: string }) {
+   const map = useMap();
+
+   useEffect(() => {
+      const gl = L.maplibreGL({ style: styleUrl }).addTo(map);
+      return () => {
+         map.removeLayer(gl);
+      };
+   }, [map, styleUrl]);
+
+   return null;
+}
+
 export default function EventMap({ event }: { event: EonetEvent }) {
+   const { resolvedTheme } = useTheme();
+   const isDark = resolvedTheme === "dark";
+
    const track = extractTrack(event.geometry);
 
    if (track.length === 0) return null;
@@ -51,8 +78,8 @@ export default function EventMap({ event }: { event: EonetEvent }) {
    const isSingle = track.length === 1;
 
    const viewProps: MapContainerProps = isSingle
-      ? { center: track[0], zoom: 5 }
-      : { bounds: track, boundsOptions: { padding: [24, 24] } };
+      ? { center: track[0], zoom: 3 }
+      : { bounds: track, boundsOptions: { padding: [40, 40] } };
 
    return (
       <MapContainer
@@ -61,10 +88,7 @@ export default function EventMap({ event }: { event: EonetEvent }) {
          scrollWheelZoom
          className={styles.map}
       >
-         <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-         />
+         <MapLibreLayer styleUrl={isDark ? STYLE_DARK : STYLE_LIGHT} />
 
          {track.length > 1 && (
             <Polyline
