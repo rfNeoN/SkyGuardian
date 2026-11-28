@@ -126,13 +126,13 @@
    color: var(--sg-text-muted);
 }
 
-.history_wrapper ul {
+.history_wrapper .list {
    display: grid;
    gap: 0.75rem;
    padding: 0;
 }
 
-.history_wrapper li {
+.history_wrapper .item {
    display: grid;
    grid-template-columns: auto 1fr auto;
    gap: 0.5rem;
@@ -142,11 +142,11 @@
    border-bottom: 2px solid var(--sg-border);
 }
 
-.history_wrapper li:last-child {
+.history_wrapper .item:last-child {
    border-bottom: none;
 }
 
-.history_wrapper li span {
+.history_wrapper .item span {
    min-width: 40px;
    font-family: var(--font-orbitron);
    color: var(--sg-text-muted);
