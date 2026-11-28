@@ -1,6 +1,9 @@
 # Sky Guardian
 
-Near-real-time tracker for natural events reported by [NASA EONET](https://eonet.gsfc.nasa.gov/). Browse active wildfires, storms, volcanoes, and other events on a map, filter by category, and inspect the full track of any event on an interactive map.
+>[!NOTE]
+> This project is not finished. Some features might be incomplete, and parts of the UI or behaviour may be rough, inconsistent, or change without notice.
+
+Near-real-time tracker for natural events reported by NASA EONET Browse active wildfires, storms, volcanoes, and other events on a map, filter by category, and inspect the full track of any event on an interactive map.
 
 A side project built to learn Next.js App Router, TypeScript, and modern React patterns, and to serve as a portfolio piece.
 
@@ -24,7 +27,7 @@ A side project built to learn Next.js App Router, TypeScript, and modern React p
 | Language | TypeScript 6 |
 | UI | React 19, CSS Modules |
 | Map | Leaflet + react-leaflet, MapLibre GL for vector tiles |
-| Tiles | [Waymorphic](https://waymorphic.com/) (OpenStreetMap data) |
+| Tiles | Waymorphic (OpenStreetMap data) |
 | State | `nuqs` for URL state, `zustand` for toast state |
 | Theming | `next-themes` |
 | Icons | `lucide-react` |
@@ -50,3 +53,11 @@ npm install
 npm run dev
 ```
 No environment variables are required. The app reads live data from the public NASA EONET API and tiles from Waymorphic, neither of which needs a key.
+
+## Credits
+- Event data: [NASA EONET](https://eonet.gsfc.nasa.gov/)
+- Map tiles: [Waymorphic](https://waymorphic.com/)
+- Map data: [OpenStreetMap](https://www.openstreetmap.org/copyright)
+
+## License
+[MIT](/LICENSE) 
