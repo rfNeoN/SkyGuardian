@@ -8,6 +8,11 @@
    }
 }
 
+.back_link > a {
+   display: flex;
+   gap: 0.25rem;
+}
+
 .container {
    display: flex;
    flex-direction: column;

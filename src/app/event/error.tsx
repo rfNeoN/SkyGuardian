@@ -15,18 +15,21 @@ export default function EventError() {
 
    return (
       <main className={styles.dashboard}>
-         <Link
-            href={backHref}
-            onClick={() => {
-               if (sessionStorage.getItem("event:from")) {
-                  sessionStorage.setItem("event:scrollToEvents", "1");
-               }
-            }}
-            className="link"
-         >
-            <ArrowLeft size={16} />
-            {"Back to events"}
-         </Link>
+         <div className={styles.back_link}>
+            <Link
+               href={backHref}
+               onClick={() => {
+                  if (sessionStorage.getItem("event:from")) {
+                     sessionStorage.setItem("event:scrollToEvents", "1");
+                  }
+               }}
+               className="link"
+            >
+               <ArrowLeft size={16} />
+               {"Back to events"}
+            </Link>
+         </div>
+
          <div className={styles.error_container}>
             <div className={styles.error_message}>
                <h2>Could not load event</h2>
