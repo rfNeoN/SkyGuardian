@@ -160,6 +160,7 @@
 .error_message {
    display: grid;
    justify-items: center;
+   text-align: center;
 }
 
 .error_message h2 {
