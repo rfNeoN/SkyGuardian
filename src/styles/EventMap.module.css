@@ -30,3 +30,38 @@
 .map :global(.leaflet-bar a:hover) {
    background-color: var(--sg-surface-hover);
 }
+
+.popup {
+   display: grid;
+   gap: 2px;
+   font-size: 12px;
+   line-height: 1.35;
+}
+
+.popup_label {
+   font-size: 10px;
+   letter-spacing: 0.5px;
+   color: var(--sg-text-muted);
+}
+
+.popup_date {
+   color: var(--sg-text);
+}
+
+.popup_magnitude {
+   color: var(--sg-text-muted);
+}
+
+.map :global(.leaflet-popup-content-wrapper),
+.map :global(.leaflet-popup-tip) {
+   background-color: var(--sg-bg-elevated);
+   color: var(--sg-text);
+}
+
+.map :global(.leaflet-popup-content) {
+   margin: 8px 12px;
+}
+
+.map :global(.leaflet-popup-close-button) {
+   color: var(--sg-text-muted);
+}

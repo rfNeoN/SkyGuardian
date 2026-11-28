@@ -3,7 +3,6 @@
 import "leaflet/dist/leaflet.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "@maplibre/maplibre-gl-leaflet";
-import { setWorkerUrl } from "maplibre-gl";
 
 import { useTheme } from "next-themes";
 import {
@@ -16,10 +15,19 @@ import {
 } from "react-leaflet";
 import { useEffect } from "react";
 import L from "leaflet";
+import { setWorkerUrl } from "maplibre-gl";
 import type { EonetEvent, Geometry } from "@lib/eonet.types";
 import styles from "@styles/EventMap.module.css";
 
 type LatLngTuple = [number, number];
+
+type TrackPoint = {
+   position: LatLngTuple;
+   observationIndex: number;
+   date: string;
+   magnitudeValue?: number | null;
+   magnitudeUnit?: string;
+};
 
 const TRACK_COLOR = "#38bdf8";
 const LATEST_COLOR = "#f59e0b";
@@ -29,28 +37,48 @@ const STYLE_DARK = "https://tiles.waymorphic.com/styles/dark";
 
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-function extractTrack(geometries: Geometry[]): LatLngTuple[] {
-   const points: LatLngTuple[] = [];
+function extractTrack(geometries: Geometry[]): TrackPoint[] {
+   const points: TrackPoint[] = [];
 
-   for (const geo of geometries) {
+   geometries.forEach((geo, observationIndex) => {
+      const push = (lng: number, lat: number) => {
+         points.push({
+            position: [lat, lng],
+            observationIndex,
+            date: geo.date,
+            magnitudeValue: geo.magnitudeValue,
+            magnitudeUnit: geo.magnitudeUnit,
+         });
+      };
+
       const coords = geo.coordinates;
 
       if (geo.type === "Point") {
          const [lng, lat] = coords as number[];
-         points.push([lat, lng]);
+         push(lng, lat);
       } else if (geo.type === "LineString") {
-         for (const [lng, lat] of coords as number[][]) {
-            points.push([lat, lng]);
-         }
+         for (const [lng, lat] of coords as number[][]) push(lng, lat);
       } else if (geo.type === "Polygon") {
          const ring = (coords as number[][][])[0] ?? [];
-         for (const [lng, lat] of ring) {
-            points.push([lat, lng]);
-         }
+         for (const [lng, lat] of ring) push(lng, lat);
       }
-   }
+   });
 
    return points;
+}
+
+function formatMapDate(date: string) {
+   return new Date(date).toLocaleString(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short",
+   });
+}
+
+function formatMagnitude(point: TrackPoint) {
+   if (point.magnitudeValue == null) return null;
+   return point.magnitudeUnit
+      ? `${point.magnitudeValue} ${point.magnitudeUnit}`
+      : String(point.magnitudeValue);
 }
 
 function MapLibreLayer({ styleUrl }: { styleUrl: string }) {
@@ -75,11 +103,13 @@ export default function EventMap({ event }: { event: EonetEvent }) {
    if (track.length === 0) return null;
 
    const latest = track[track.length - 1];
+   const positions = track.map((p) => p.position);
+   const totalObservations = event.geometry.length;
    const isSingle = track.length === 1;
 
    const viewProps: MapContainerProps = isSingle
-      ? { center: track[0], zoom: 3 }
-      : { bounds: track, boundsOptions: { padding: [40, 40] } };
+      ? { center: positions[0], zoom: 3 }
+      : { bounds: positions, boundsOptions: { padding: [40, 40] } };
 
    return (
       <MapContainer
@@ -90,17 +120,17 @@ export default function EventMap({ event }: { event: EonetEvent }) {
       >
          <MapLibreLayer styleUrl={isDark ? STYLE_DARK : STYLE_LIGHT} />
 
-         {track.length > 1 && (
+         {positions.length > 1 && (
             <Polyline
-               positions={track}
+               positions={positions}
                pathOptions={{ color: TRACK_COLOR, weight: 2 }}
             />
          )}
 
-         {track.map((point, index) => (
+         {track.slice(0, -1).map((point, index) => (
             <CircleMarker
                key={index}
-               center={point}
+               center={point.position}
                radius={4}
                pathOptions={{
                   color: TRACK_COLOR,
@@ -110,14 +140,18 @@ export default function EventMap({ event }: { event: EonetEvent }) {
                }}
             >
                <Popup>
-                  Observation {index + 1} of {track.length}
+                  <PointPopup
+                     point={point}
+                     total={totalObservations}
+                     latest={false}
+                  />
                </Popup>
             </CircleMarker>
          ))}
 
          <CircleMarker
-            center={latest}
-            radius={9}
+            center={latest.position}
+            radius={7}
             pathOptions={{
                color: LATEST_COLOR,
                fillColor: LATEST_COLOR,
@@ -125,8 +159,35 @@ export default function EventMap({ event }: { event: EonetEvent }) {
                weight: 2,
             }}
          >
-            <Popup>Latest position</Popup>
+            <Popup>
+               <PointPopup point={latest} total={totalObservations} latest />
+            </Popup>
          </CircleMarker>
       </MapContainer>
+   );
+}
+
+function PointPopup({
+   point,
+   total,
+   latest,
+}: {
+   point: TrackPoint;
+   total: number;
+   latest: boolean;
+}) {
+   const magnitude = formatMagnitude(point);
+
+   return (
+      <div className={styles.popup}>
+         <span className={styles.popup_label}>
+            {latest ? "Latest" : "Observation"} {point.observationIndex + 1} of{" "}
+            {total}
+         </span>
+         <span className={styles.popup_date}>{formatMapDate(point.date)}</span>
+         {magnitude && (
+            <span className={styles.popup_magnitude}>{magnitude}</span>
+         )}
+      </div>
    );
 }
