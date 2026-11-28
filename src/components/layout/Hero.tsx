@@ -16,7 +16,7 @@ export default function Hero() {
          <div className={styles.hero_content}>
             <h1 className={styles.hero_title}>Sky Guardian</h1>
             <p className={styles.hero_subtitle}>
-               Real-time monitoring of Earth&apos;s natural events
+               Near-real-time monitoring of Earth&apos;s natural events
             </p>
          </div>
          <div className={styles.scroll_indicator}>
