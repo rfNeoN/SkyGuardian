@@ -35,7 +35,12 @@ const LATEST_COLOR = "#f59e0b";
 const STYLE_LIGHT = "https://tiles.waymorphic.com/styles/positron";
 const STYLE_DARK = "https://tiles.waymorphic.com/styles/dark";
 
-setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
+setWorkerUrl(
+   new URL(
+      "maplibre-gl/dist/maplibre-gl-worker.mjs",
+      import.meta.url,
+   ).toString(),
+);
 
 function extractTrack(geometries: Geometry[]): TrackPoint[] {
    const points: TrackPoint[] = [];
