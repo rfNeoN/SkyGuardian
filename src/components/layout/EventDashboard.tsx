@@ -8,7 +8,7 @@ import type { EonetEvent } from "@lib/eonet.types";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import StatusDot from "@components/ui/StatusDot";
 import dynamic from "next/dynamic";
-import Footer from "@components/layout/Footer"
+import Footer from "@components/layout/Footer";
 
 const EventMap = dynamic(() => import("@components/layout/EventMap"), {
    ssr: false,
@@ -52,7 +52,7 @@ export default function EventDetails({ event }: Props) {
          <div className={styles.container}>
             <header>
                <div className={styles.event_status}>
-                  <StatusDot isActive={isOpen} />
+                  <StatusDot isActive={isOpen} stateText={true} />
                   {"-"}
                   <p>{event.categories[0]?.title ?? "Uncategorized"}</p>
                </div>

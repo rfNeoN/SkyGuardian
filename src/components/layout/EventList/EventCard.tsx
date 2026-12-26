@@ -3,8 +3,7 @@
 import styles from "@styles/EventCard.module.css";
 import type { EonetEvent } from "@lib/eonet.types";
 import StatusDot from "@components/ui/StatusDot";
-import { ArrowRight, ExternalLink, Minus } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Button from "@components/ui/Button";
 import { useRouter } from "next/navigation";
 
@@ -23,12 +22,19 @@ export default function EventCard({ event }: { event: EonetEvent }) {
    };
 
    return (
-      <article className={styles.event_card}>
-         <header className={styles.event_header}>
+      <article className={styles.event_card_wrapper}>
+         <StatusDot isActive={eventState} />
+         <div className={styles.event_data}>
             <div>
-               <StatusDot isActive={eventState} />
-               <Minus size={14} />
-               <p>
+               <header>
+                  <h2>{event.title}</h2>
+               </header>
+            </div>
+            <div>
+               <p className={styles.category_tag}>
+                  {event.categories[0].title}
+               </p>
+               <p className={styles.date_tag}>
                   {new Date(event.geometry.at(-1)!.date).toLocaleString(
                      undefined,
                      {
@@ -36,26 +42,11 @@ export default function EventCard({ event }: { event: EonetEvent }) {
                      },
                   )}
                </p>
-               <Minus size={14} />
-               <p>{event.categories[0].title}</p>
             </div>
-            <div>
-               <Link href={event.sources[0].url} className="link">
-                  {event.sources[0].id} <ExternalLink size={14} />
-               </Link>
-            </div>
-         </header>
-         <div className={styles.event_title_wrapper}>
-            <h2 className={styles.event_title}>{event.title}</h2>
          </div>
-         <footer className={styles.event_footer}>
-            <p className={styles.event_description}>
-               {event.description ?? "No description"}
-            </p>
-            <Button onClick={handleMore}>
-               {"More "} <ArrowRight size={14} />
-            </Button>
-         </footer>
+         <Button onClick={handleMore}>
+            {"Details "} <ArrowRight size={14} />
+         </Button>
       </article>
    );
 }
