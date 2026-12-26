@@ -6,6 +6,8 @@ import EventCard from "@components/layout/EventList/EventCard";
 import styles from "@styles/EventList.module.css";
 import { toast } from "@lib/toast";
 import { EONET_CATEGORIES } from "@lib/eonet.categories";
+import { NuqsAdapter } from "nuqs/adapters/next";
+import CategoryFilter from "@components/layout/CategoryFilter";
 
 type Props = {
    events: EonetEvent[];
@@ -43,16 +45,24 @@ export default function EventList({ events, category }: Props) {
    if (displayEvents.length === 0) {
       return (
          <div className={styles.no_data_wrapper}>
+            <NuqsAdapter>
+               <CategoryFilter />
+            </NuqsAdapter>
             <p>{emptyMessage}</p>
          </div>
       );
    }
 
    return (
-      <div className={styles.grid}>
-         {displayEvents.map((event) => (
-            <EventCard key={event.id} event={event} />
-         ))}
-      </div>
+      <section className={styles.list_wrapper}>
+         <NuqsAdapter>
+            <CategoryFilter />
+         </NuqsAdapter>
+         <div className={styles.list}>
+            {displayEvents.map((event) => (
+               <EventCard key={event.id} event={event} />
+            ))}
+         </div>
+      </section>
    );
 }

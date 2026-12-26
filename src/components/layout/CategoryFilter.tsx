@@ -20,25 +20,29 @@ export default function CategoryButtons() {
    }, []);
 
    return (
-      <div
-         className={styles.categories_container}
+      <section
+         className={styles.categories_wrapper}
          id="events"
          ref={containerRef}
       >
-         <h2>Event Categories</h2>
-         <div className={styles.categories_wrapper}>
+         <header>
+            <h3>Categories</h3>
+            <p>Showing 10 recent events</p>
+         </header>
+         <div className={styles.categories}>
             {EONET_CATEGORIES.map(({ id, title, icon: Icon }) => (
                <Button
                   key={id ?? "all"}
                   onClick={() => setCategory(id)}
                   icon={Icon}
                   iconSize="sm"
-                  disabled={category === id}
+                  active={category === id}
+                  round
                >
                   {title}
                </Button>
             ))}
          </div>
-      </div>
+      </section>
    );
 }

@@ -1,23 +1,24 @@
 .button {
    display: flex;
    align-items: center;
-   justify-content: center;  
+   justify-content: center;
    flex-shrink: 0;
 
    gap: 0.5rem;
-   padding: 0.25rem 0.5rem;
-   border: 1px solid ;
+   padding: 0.25rem 0.75rem;
+   border: 1px solid;
    border-color: var(--sg-border);
-   border-radius:var(--sg-radius-sm);
+   border-radius: var(--sg-radius-sm);
    background-color: var(--sg-surface);
+   font-size: 15px;
 
    transition: background-color 150ms;
 }
 
 .square {
-  width: 2rem;
-  aspect-ratio: 1 / 1;
-  padding: 0.25rem;
+   width: 2rem;
+   aspect-ratio: 1 / 1;
+   padding: 0.25rem;
 }
 
 .round {
@@ -27,4 +28,14 @@
 .button:hover {
    cursor: pointer;
    background-color: var(--sg-surface-hover);
+}
+
+.active {
+   color: var(--sg-text-reversed);
+   background-color: var(--sg-accent) !important;
+   border: none;
+}
+
+.button.active:hover {
+   background-color: var(--sg-accent-hover) !important;
 }

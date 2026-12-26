@@ -29,11 +29,12 @@
 
    /* Text */
    --sg-text: #e8eefb;
+   --sg-text-reversed: #0b1626;
    --sg-text-muted: #93a3bd;
    --sg-text-faint: #64748b;
 
    /* Brand */
-   --sg-accent: #38bdf8;
+   --sg-accent: #93ccff;
    --sg-accent-hover: #7dd3fc;
    --sg-accent-soft: rgba(56, 189, 248, 0.14);
    --sg-accent-contrast: #04121f;
@@ -70,10 +71,11 @@
    --sg-border-strong: #c2d1e4;
 
    --sg-text: #0b1626;
+   --sg-text-reversed: #e8eefb;
    --sg-text-muted: #55657d;
    --sg-text-faint: #8294ab;
 
-   --sg-accent: #0284c7;
+   --sg-accent: #006194;
    --sg-accent-hover: #0369a1;
    --sg-accent-soft: rgba(2, 132, 199, 0.1);
    --sg-accent-contrast: #ffffff;
@@ -109,8 +111,7 @@ body {
    min-height: 100svh;
 
    display: grid;
-   grid-template-columns: auto;
-   grid-template-rows: 100svh auto;
+   gap: 2rem;
 
    font-family:
       var(--font-saira),

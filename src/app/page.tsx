@@ -1,11 +1,10 @@
 import Hero from "@components/layout/Hero";
 import EventList from "@components/layout/EventList/FetchEvent";
-import CategoryFilter from "@components/layout/CategoryFilter";
-import { NuqsAdapter } from "nuqs/adapters/next";
 import Footer from "@components/layout/Footer";
+import Header from "@components/layout/Header";
 
 type PageProps = {
-  searchParams: Promise<{ category?: string }>;
+   searchParams: Promise<{ category?: string }>;
 };
 
 export default async function HomePage({ searchParams }: PageProps) {
@@ -13,11 +12,9 @@ export default async function HomePage({ searchParams }: PageProps) {
 
    return (
       <>
+         <Header />
          <Hero />
-         <NuqsAdapter>
-            <CategoryFilter />
-         </NuqsAdapter>
-         <EventList category={category}/>
+         <EventList category={category} />
          <Footer />
       </>
    );
